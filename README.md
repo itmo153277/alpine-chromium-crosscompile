@@ -150,7 +150,7 @@ Remove the target-architecture packages and replace them by fetching
 the required packages from the official repositories.
 
 ```sh
-rm -rf packages/main/{x86,armv7}
+rm -rf .local/share/abuild/main/{x86,armv7}
 cp /etc/apk/repositories sysroot-armv7/etc/apk/
 doas apk --arch armv7 --root sysroot-armv7 add --allow-untrusted alpine-keys
 cp /etc/apk/repositories sysroot-x86/etc/apk/
@@ -160,7 +160,7 @@ doas apk --arch x86 --root sysroot-x86 add --allow-untrusted alpine-keys
 Install Clang and configure it to support the required targets.
 
 ```sh
-doas apk --repository packages/main add clang build-base-x86 build-base-armv7
+doas apk --repository .local/share/abuild/main add clang build-base-x86 build-base-armv7
 doas apk --arch armv7 --root sysroot-armv7 add build-base
 doas cp /etc/clang23/x86_64-alpine-linux-musl.cfg /etc/clang23/armv7-alpine-linux-musleabihf.cfg
 echo --sysroot="$HOME/sysroot-armv7" | doas tee -a /etc/clang23/armv7-alpine-linux-musleabihf.cfg
@@ -233,4 +233,4 @@ CHOST=armv7 abuild -r
 
 You may now exit the Docker container.
 
-The resulting packages are located in `$WORKSPACE_DIR/packages/community/armv7`.
+The resulting packages are located in `$WORKSPACE_DIR/.local/share/abuild/community/armv7`.
