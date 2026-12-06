@@ -1,17 +1,17 @@
-From f5b4f6dab5bab20b16f271e82acde21d51a147f2 Mon Sep 17 00:00:00 2001
+From 5e310707b82675c0f404b6735a4e0e21a5926987 Mon Sep 17 00:00:00 2001
 From: Viktor Ivanov <viktprog@gmail.com>
-Date: Fri, 13 Nov 2026 04:02:30 +0900
-Subject: [PATCH 3/3] community/chromium: add chromium cross-compilation
+Date: Sun, 6 Dec 2026 22:56:00 +0900
+Subject: [PATCH 2/2] community/chromium: add chromium cross-compilation
 
 ---
- community/chromium/APKBUILD | 215 +++++++++++++++++++++++++++++++-----
- 1 file changed, 186 insertions(+), 29 deletions(-)
+ community/chromium/APKBUILD | 216 +++++++++++++++++++++++++++++++-----
+ 1 file changed, 187 insertions(+), 29 deletions(-)
 
 diff --git a/community/chromium/APKBUILD b/community/chromium/APKBUILD
-index c2e4d771..4277ac44 100644
+index caef1b6c..f2e6af11 100644
 --- a/community/chromium/APKBUILD
 +++ b/community/chromium/APKBUILD
-@@ -13,7 +13,7 @@ _testfonts=a28b222b79851716f8358d2800157d9ffe117b3545031ae51f69b7e1e1b9a969
+@@ -15,7 +15,7 @@ _testfonts=a28b222b79851716f8358d2800157d9ffe117b3545031ae51f69b7e1e1b9a969
  pkgdesc="Chromium web browser"
  url="https://www.chromium.org/Home"
  # armv7: OOMs on linking on builders
@@ -20,10 +20,10 @@ index c2e4d771..4277ac44 100644
  license="BSD-3-Clause"
  # explicit depends for --headless
  # XXX: eudev-libs replaced by so:libudev.so.1 to allow installation with libudev-zero
-@@ -29,38 +29,26 @@ depends="
+@@ -31,38 +31,26 @@ depends="
  	xdg-utils
  	"
- _llvmver=22
+ _llvmver=23
 -makedepends="
 +makedepends_host="
  	alsa-lib-dev
@@ -60,7 +60,7 @@ index c2e4d771..4277ac44 100644
  	harfbuzz-dev
  	hunspell-dev
  	hwdata-dev
-@@ -86,39 +74,54 @@ makedepends="
+@@ -88,39 +76,55 @@ makedepends="
  	libxscrnsaver-dev
  	libxslt-dev
  	linux-headers
@@ -82,9 +82,9 @@ index c2e4d771..4277ac44 100644
  	qt6-qtbase-dev
  	re2-dev
 -	rust-bindgen
--	chromium-rust-src
--	chromium-rustc-dev
--	chromium-rustfmt
+-	rust-src
+-	rustc-dev
+-	rustfmt
 -	samurai
  	simdutf-dev
  	snappy-dev
@@ -107,6 +107,7 @@ index c2e4d771..4277ac44 100644
 +	esbuild
 +	findutils
 +	flex
++	freetype-dev
 +	gn
 +	go
 +	gperf
@@ -119,16 +120,16 @@ index c2e4d771..4277ac44 100644
 +	py3-setuptools
 +	python3
 +	rust-bindgen
-+	chromium-rust-src
-+	chromium-rustc-dev
-+	chromium-rustfmt
++	rust-src
++	rustc-dev
++	rustfmt
 +	samurai
 +	typescript-go
 +	"
  checkdepends="xvfb-run"
  subpackages="
  	$pkgname-common
-@@ -214,6 +217,54 @@ x86_64|aarch64)
+@@ -214,6 +218,54 @@ x86_64|aarch64)
  	;;
  esac
  
@@ -183,7 +184,7 @@ index c2e4d771..4277ac44 100644
  # secfixes:
  #   144.0.7559.132-r4:
  #     - CVE-2026-3536
-@@ -640,7 +691,15 @@ _prepare() {
+@@ -640,7 +692,15 @@ _prepare() {
  	# build_crubit needs it in -intermediate
  	mkdir -p third_party/rust-toolchain-intermediate
  	ln -sv ../../../crubit-$_crubit third_party/rust-toolchain-intermediate/crubit
@@ -200,7 +201,7 @@ index c2e4d771..4277ac44 100644
  	# gn workflow needs .gni files from crubit tree
  	mkdir -p third_party/rust-toolchain/lib/third_party
  	ln -sv ../../../../../crubit-$_crubit third_party/rust-toolchain/lib/third_party/crubit
-@@ -650,6 +709,15 @@ _prepare() {
+@@ -650,6 +710,15 @@ _prepare() {
  
  	(
  		cd tools/crates/gnrt
@@ -211,12 +212,12 @@ index c2e4d771..4277ac44 100644
 +		CXXFLAGS="$BUILDCXXFLAGS" \
 +		CPPFLAGS="$BUILDCPPFLAGS" \
 +		LDFLAGS="$BUILDLDFLAGS" \
-+		PKG_CONFIG_PATH=/usr/lib/pkgconfg:/usr/share/pkgconfig \
++		PKG_CONFIG_PATH=/usr/lib/pkgconfig:/usr/share/pkgconfig \
 +		PKG_CONFIG_SYSROOT_DIR=/ \
  		cargo build --locked --release
  	)
  	# Generates gn workflows for building
-@@ -724,6 +792,32 @@ _prepare() {
+@@ -724,6 +793,32 @@ _prepare() {
  		third_party/libxml/chromium/*.cc
  
  	echo "$CTARGET" >> build/rust/known-target-triples.txt
@@ -249,7 +250,7 @@ index c2e4d771..4277ac44 100644
  }
  
  _configure() {
-@@ -768,7 +862,7 @@ _configure() {
+@@ -768,7 +863,7 @@ _configure() {
  		;;
  	esac
  
@@ -258,7 +259,7 @@ index c2e4d771..4277ac44 100644
  	armv7)
  		local gn_threads=--threads=1
  		;;
-@@ -786,6 +880,60 @@ _configure() {
+@@ -786,6 +881,60 @@ _configure() {
  		;;
  	esac
  
@@ -319,7 +320,7 @@ index c2e4d771..4277ac44 100644
  	# shellcheck disable=2089
  	local gn_config="
  		blink_enable_generated_code_formatting=false
-@@ -837,9 +985,11 @@ _configure() {
+@@ -837,9 +986,11 @@ _configure() {
  		use_thin_lto=false
  		use_vaapi=$vaapi
  		v8_use_metagen=false
@@ -331,7 +332,7 @@ index c2e4d771..4277ac44 100644
  	gn gen out/bld $gn_threads --args="$(echo $gn_config)"
  }
  
-@@ -850,6 +1000,13 @@ build() {
+@@ -850,6 +1001,13 @@ build() {
  	ulimit -n 4096
  
  	# shellcheck disable=2046

@@ -3,7 +3,7 @@
 This document describes how to cross-compile Chromium for Alpine Linux.
 
 This version covers x86_64-to-armv7 cross-compilation on Alpine Linux
-3.24.4.
+3.25.0.
 
 ## Overview
 
@@ -57,7 +57,7 @@ cp *.patch "$WORKSPACE_DIR"
 Start a new Docker container and mount the working directory.
 
 ```sh
-docker run --rm -it -v "$WORKSPACE_DIR":/workspace -w /workspace alpine:3.24
+docker run --rm -it -v "$WORKSPACE_DIR":/workspace -w /workspace alpine:3.25
 ```
 
 Update the system.
@@ -119,7 +119,7 @@ abuild-keygen -i -a
 Clone aports.
 
 ```sh
-git clone https://github.com/alpinelinux/aports.git -b 3.24-stable --depth 1
+git clone https://github.com/alpinelinux/aports.git -b 3.25-stable --depth 1
 ```
 
 Apply the patches.
@@ -162,11 +162,11 @@ Install Clang and configure it to support the required targets.
 ```sh
 doas apk --repository packages/main add clang build-base-x86 build-base-armv7
 doas apk --arch armv7 --root sysroot-armv7 add build-base
-doas cp /etc/clang22/x86_64-alpine-linux-musl.cfg /etc/clang22/armv7-alpine-linux-musleabihf.cfg
-echo --sysroot="$HOME/sysroot-armv7" | doas tee -a /etc/clang22/armv7-alpine-linux-musleabihf.cfg
+doas cp /etc/clang23/x86_64-alpine-linux-musl.cfg /etc/clang23/armv7-alpine-linux-musleabihf.cfg
+echo --sysroot="$HOME/sysroot-armv7" | doas tee -a /etc/clang23/armv7-alpine-linux-musleabihf.cfg
 doas apk --arch x86 --root sysroot-x86 add build-base
-doas cp /etc/clang22/x86_64-alpine-linux-musl.cfg /etc/clang22/i586-alpine-linux-musl.cfg
-echo --sysroot="$HOME/sysroot-x86" | doas tee -a /etc/clang22/i586-alpine-linux-musl.cfg
+doas cp /etc/clang23/x86_64-alpine-linux-musl.cfg /etc/clang23/i586-alpine-linux-musl.cfg
+echo --sysroot="$HOME/sysroot-x86" | doas tee -a /etc/clang23/i586-alpine-linux-musl.cfg
 ```
 
 Check that Clang works.
@@ -213,8 +213,8 @@ Install the Chromium dependencies for the x86 toolchain.
 ```sh
 doas apk --arch x86 --root sysroot-x86 add \
   $(sed -n '/makedepends_host="/,/"/p' \
-   aports/community/chromium//APKBUILD | tr -d '\n' | cut -d\" -f2 | \
-   sed 's/$_llvmver/22/g')
+   aports/community/chromium/APKBUILD | tr -d '\n' | cut -d\" -f2 | \
+   sed 's/$_llvmver/23/g')
 ```
 
 `libpulse` uses absolute runpaths, so they must be replaced.
@@ -233,4 +233,4 @@ CHOST=armv7 abuild -r
 
 You may now exit the Docker container.
 
-The resulting packages are located in`$WORKSPACE_DIR/packages/community/armv7`.
+The resulting packages are located in `$WORKSPACE_DIR/packages/community/armv7`.

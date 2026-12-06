@@ -1,7 +1,7 @@
-From 65de597114597e68f623b1e45757f72ba42f7f62 Mon Sep 17 00:00:00 2001
+From a3936befda2f2275920592d0aa5d377aa77be0a5 Mon Sep 17 00:00:00 2001
 From: Viktor Ivanov <viktprog@gmail.com>
 Date: Fri, 13 Nov 2026 03:57:41 +0900
-Subject: [PATCH 2/3] main/llvm-runtimes: add compiler-rt cross-libraries
+Subject: [PATCH 1/2] main/llvm-runtimes: add compiler-rt cross-libraries
  bootstrap
 
 ---
@@ -9,7 +9,7 @@ Subject: [PATCH 2/3] main/llvm-runtimes: add compiler-rt cross-libraries
  1 file changed, 37 insertions(+), 13 deletions(-)
 
 diff --git a/main/llvm-runtimes/APKBUILD b/main/llvm-runtimes/APKBUILD
-index d3d04d53..7a4d20b9 100644
+index 52584ae7..3a33ff4b 100644
 --- a/main/llvm-runtimes/APKBUILD
 +++ b/main/llvm-runtimes/APKBUILD
 @@ -22,15 +22,20 @@ makedepends="
