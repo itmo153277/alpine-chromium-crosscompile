@@ -132,18 +132,16 @@ The abuild environment is now ready.
 
 ## Step 2. Prepare the cross-compilation tools
 
-Set up the x86 sysroot. This command may fail while building fakeroot;
-this can be ignored.
+Set up the x86 sysroot.
 
 ```sh
-CBUILDROOT="$HOME/sysroot-x86" ./aports/scripts/bootstrap.sh x86
+CBUILDROOT="$HOME/sysroot-x86" ./aports/scripts/bootstrap.sh x86 fortify-headers
 ```
 
-Set up the armv7 sysroot. This command may fail while building
-binutils; this can be ignored.
+Set up the armv7 sysroot.
 
 ```sh
-CBUILDROOT="$HOME/sysroot-armv7" ./aports/scripts/bootstrap.sh armv7
+CBUILDROOT="$HOME/sysroot-armv7" ./aports/scripts/bootstrap.sh armv7 fortify-headers
 ```
 
 Remove the target-architecture packages and replace them by fetching
