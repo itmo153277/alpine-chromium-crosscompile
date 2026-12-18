@@ -1,4 +1,4 @@
-From cb959499396638dc366871b189fbdcb6f5c3b747 Mon Sep 17 00:00:00 2001
+From 9339ed108ba1029e61c4268aa91be5a82101d666 Mon Sep 17 00:00:00 2001
 From: Viktor Ivanov <viktprog@gmail.com>
 Date: Sat, 12 Dec 2026 03:05:47 +0900
 Subject: [PATCH 2/2] community/chromium: add chromium cross-compilation
@@ -8,7 +8,7 @@ Subject: [PATCH 2/2] community/chromium: add chromium cross-compilation
  1 file changed, 187 insertions(+), 29 deletions(-)
 
 diff --git a/community/chromium/APKBUILD b/community/chromium/APKBUILD
-index 56b64c10..360eb6dc 100644
+index 9e52a5d6..689b0a68 100644
 --- a/community/chromium/APKBUILD
 +++ b/community/chromium/APKBUILD
 @@ -15,7 +15,7 @@ _testfonts=a28b222b79851716f8358d2800157d9ffe117b3545031ae51f69b7e1e1b9a969
@@ -60,9 +60,9 @@ index 56b64c10..360eb6dc 100644
  	harfbuzz-dev
  	hunspell-dev
  	hwdata-dev
-@@ -88,39 +76,55 @@ makedepends="
+@@ -86,39 +74,55 @@ makedepends="
+ 	libxrandr-dev
  	libxscrnsaver-dev
- 	libxslt-dev
  	linux-headers
 -	lld$_llvmver
 -	llvm$_llvmver
@@ -129,7 +129,7 @@ index 56b64c10..360eb6dc 100644
  checkdepends="xvfb-run"
  subpackages="
  	$pkgname-common
-@@ -216,6 +220,54 @@ x86_64|aarch64)
+@@ -215,6 +219,54 @@ x86_64|aarch64)
  	;;
  esac
  
@@ -184,7 +184,7 @@ index 56b64c10..360eb6dc 100644
  # secfixes:
  #   144.0.7559.132-r4:
  #     - CVE-2026-3536
-@@ -644,13 +696,30 @@ _prepare() {
+@@ -643,13 +695,30 @@ _prepare() {
  	# build_crubit needs it in -intermediate
  	mkdir -p third_party/rust-toolchain-intermediate
  	ln -sv ../../../crubit-$_crubit third_party/rust-toolchain-intermediate/crubit
@@ -216,7 +216,7 @@ index 56b64c10..360eb6dc 100644
  		cargo build --locked --release
  	)
  	# Generates gn workflows for building
-@@ -725,6 +794,32 @@ _prepare() {
+@@ -722,6 +791,32 @@ _prepare() {
  		third_party/libxml/chromium/*.cc
  
  	echo "$CTARGET" >> build/rust/known-target-triples.txt
@@ -249,7 +249,7 @@ index 56b64c10..360eb6dc 100644
  }
  
  _configure() {
-@@ -769,7 +864,7 @@ _configure() {
+@@ -766,7 +861,7 @@ _configure() {
  		;;
  	esac
  
@@ -258,7 +258,7 @@ index 56b64c10..360eb6dc 100644
  	armv7)
  		local gn_threads=--threads=1
  		;;
-@@ -787,6 +882,60 @@ _configure() {
+@@ -784,6 +879,60 @@ _configure() {
  		;;
  	esac
  
@@ -319,7 +319,7 @@ index 56b64c10..360eb6dc 100644
  	# shellcheck disable=2089
  	local gn_config="
  		blink_enable_generated_code_formatting=false
-@@ -839,9 +988,11 @@ _configure() {
+@@ -836,9 +985,11 @@ _configure() {
  		use_thin_lto=false
  		use_vaapi=$vaapi
  		v8_use_metagen=false
@@ -331,7 +331,7 @@ index 56b64c10..360eb6dc 100644
  	gn gen out/bld $gn_threads --args="$(echo $gn_config)"
  }
  
-@@ -852,6 +1003,13 @@ build() {
+@@ -849,6 +1000,13 @@ build() {
  	ulimit -n 4096
  
  	# shellcheck disable=2046
