@@ -1,7 +1,7 @@
-From a3936befda2f2275920592d0aa5d377aa77be0a5 Mon Sep 17 00:00:00 2001
+From 6fa3c55b88a62899195c66b2370bf3408676bedb Mon Sep 17 00:00:00 2001
 From: Viktor Ivanov <viktprog@gmail.com>
 Date: Fri, 13 Nov 2026 03:57:41 +0900
-Subject: [PATCH 1/2] main/llvm-runtimes: add compiler-rt cross-libraries
+Subject: [PATCH 3/4] main/llvm-runtimes: add compiler-rt cross-libraries
  bootstrap
 
 ---

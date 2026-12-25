@@ -1,0 +1,71 @@
+From 39c7b08dc92c503ad226b87b0c70c149bf4f47ab Mon Sep 17 00:00:00 2001
+From: LN Liberda <lauren@selfisekai.rocks>
+Date: Tue, 15 Dec 2026 23:45:25 +0100
+Subject: [PATCH 1/4] community/chromium: upgrade to 159.0.8154.107
+
+https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html
+
+https://codeberg.org/selfisekai/copium/compare/159.2..159.3
+---
+ community/chromium/APKBUILD | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/community/chromium/APKBUILD b/community/chromium/APKBUILD
+index 56b64c10..9e52a5d6 100644
+--- a/community/chromium/APKBUILD
++++ b/community/chromium/APKBUILD
+@@ -4,9 +4,9 @@
+ 
+ # Here for patches? You're not alone. ircs://irc.hackint.org:6667/copium
+ pkgname=chromium
+-pkgver=159.0.8154.58
++pkgver=159.0.8154.107
+ pkgrel=0
+-_copium_tag=159.2
++_copium_tag=159.3
+ # What upstream uses: tools/rust/update_rust.py -> CRUBIT_REVISION
+ _crubit=976349ab38ef144ac8f9f6ab63a8ef62185e71b8
+ # DEPS file -> deps['src/third_party/test_fonts']['objects'][0]['object_name']
+@@ -83,10 +83,8 @@ makedepends="
+ 	libxcomposite-dev
+ 	libxcursor-dev
+ 	libxinerama-dev
+-	libxml2-dev
+ 	libxrandr-dev
+ 	libxscrnsaver-dev
+-	libxslt-dev
+ 	linux-headers
+ 	lld$_llvmver
+ 	llvm$_llvmver
+@@ -194,6 +192,7 @@ _copium_patches="
+ 	cr159-unbundle-zstd-caspian.patch
+ 	cr159-unbundle-zstd-1.6-net-tests.patch
+ 	cr159-v8-no-san-trap.patch
++	cr160-unbundle-libdrm-drm_fourcc.patch
+ 	"
+ # chrome-sandbox can use suid when user namespaces aren't available, but uses only userns and drops privileges normally
+ options="suid"
+@@ -677,8 +676,6 @@ _prepare() {
+ 		libjpeg
+ 		libusb
+ 		libwebp
+-		libxml
+-		libxslt
+ 		openh264
+ 		opus
+ 		zlib
+@@ -1119,9 +1116,9 @@ swiftshader() {
+ }
+ 
+ sha512sums="
+-b7731dd24af1618bcafe3cfeb4a01aacf9a1a4358710d5ee5549867eec9e1a234bc383062f9452e2feb8bf80204e1f5d0f424d69296657f35e99ca97f0b7e80a  chromium-159.0.8154.58-linux.tar.xz
++6fb871c61ea7c470fd66c43b1234685da498a7622138764f9a975d56f599dc0940cadda0d451741efc3c9b22980c6a3c2628baa83e8de748038514af73cd2aa9  chromium-159.0.8154.107-linux.tar.xz
+ ca4f98300f2037a40e02f6c2ffa04427fdf08cdce8de34cc944a5ccb69d4279090d2b8476d5e77bd610db6542696eb3ed4d135c3462fc0375cbf9277bf2fa670  test_fonts-a28b222b79851716f8358d2800157d9ffe117b3545031ae51f69b7e1e1b9a969.tar.gz
+-4bbde45f8286fb3852823c50196cde6e0ef0efaf434883f919e97c0be037f12f42cebc4ddbaea07738a8e49727c4803a9707055eaaa1d666d69324c9c00f5522  copium-159.2.tar.gz
++28ba1f24a1684b6e8d7916cdfc6c84cbde0ac72cce0ec6c47d4e53f7fec1504720bf59a47a99e8f6de6306f412b9e1ff6459b4459b6bc388b7d3e01a5d05999f  copium-159.3.tar.gz
+ 29dadca99947536793b35e8157c467d3d08613719f0f76b0751c18e21db813d2eeb3a317369cf671820084bf76ad23a8514ce9631235383bdcc397321e9e9192  crubit-976349ab38ef144ac8f9f6ab63a8ef62185e71b8.tar.gz
+ 1b16564f85a03f3eb934ec51289dc6159e2454202d40f48354f947d6ceffac8889e9eb4c0f4dfaafb3a15101566d54039f832bc9a8433c3c463e2d1dac2d2acc  chromium-launcher.sh
+ 9cfcb41d69c5a515b6f9fe2a629579fa499e1f48eb58a0ce4ec8e5029d450bcafb6d963019aaac9a6838244bee9f9ba7fe5ef6146a0ca6b20fcda4ab7f059476  chromium.conf
+-- 
+2.43.0
+

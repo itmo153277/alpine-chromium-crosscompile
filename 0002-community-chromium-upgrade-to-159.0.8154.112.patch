@@ -1,0 +1,39 @@
+From d3d133170563fe00163d3057d1438fda44c5c2e8 Mon Sep 17 00:00:00 2001
+From: Viktor Ivanov <viktprog@gmail.com>
+Date: Fri, 25 Dec 2026 20:35:08 +0900
+Subject: [PATCH 2/4] community/chromium: upgrade to 159.0.8154.112
+
+---
+ community/chromium/APKBUILD | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/community/chromium/APKBUILD b/community/chromium/APKBUILD
+index 9e52a5d6..1fa2f263 100644
+--- a/community/chromium/APKBUILD
++++ b/community/chromium/APKBUILD
+@@ -1,10 +1,11 @@
+ # Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
+ # Contributor: Elly Fong-Jones <elly@elly.town>
+-# Maintainer: lauren n. liberda <lauren@selfisekai.rocks>
++# Contributor: lauren n. liberda <lauren@selfisekai.rocks>
++# Maintainer:
+ 
+ # Here for patches? You're not alone. ircs://irc.hackint.org:6667/copium
+ pkgname=chromium
+-pkgver=159.0.8154.107
++pkgver=159.0.8154.112
+ pkgrel=0
+ _copium_tag=159.3
+ # What upstream uses: tools/rust/update_rust.py -> CRUBIT_REVISION
+@@ -1116,7 +1117,7 @@ swiftshader() {
+ }
+ 
+ sha512sums="
+-6fb871c61ea7c470fd66c43b1234685da498a7622138764f9a975d56f599dc0940cadda0d451741efc3c9b22980c6a3c2628baa83e8de748038514af73cd2aa9  chromium-159.0.8154.107-linux.tar.xz
++60aad030e3acf275f4ebae09ae62d3e70da2e8bfb43e7a52de9cd3be7d4199b42e7fcc2c3b827feebb2440a37aabd35f7ddb4f57dcf39f1ed6f2812a668369b5  chromium-159.0.8154.112-linux.tar.xz
+ ca4f98300f2037a40e02f6c2ffa04427fdf08cdce8de34cc944a5ccb69d4279090d2b8476d5e77bd610db6542696eb3ed4d135c3462fc0375cbf9277bf2fa670  test_fonts-a28b222b79851716f8358d2800157d9ffe117b3545031ae51f69b7e1e1b9a969.tar.gz
+ 28ba1f24a1684b6e8d7916cdfc6c84cbde0ac72cce0ec6c47d4e53f7fec1504720bf59a47a99e8f6de6306f412b9e1ff6459b4459b6bc388b7d3e01a5d05999f  copium-159.3.tar.gz
+ 29dadca99947536793b35e8157c467d3d08613719f0f76b0751c18e21db813d2eeb3a317369cf671820084bf76ad23a8514ce9631235383bdcc397321e9e9192  crubit-976349ab38ef144ac8f9f6ab63a8ef62185e71b8.tar.gz
+-- 
+2.43.0
+
